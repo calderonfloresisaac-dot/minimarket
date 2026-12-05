@@ -1,0 +1,8 @@
+REVISIÓN DEL CATÁLOGO DE IMÁGENES - MI ENRIQUE MINIMARKET
+
+Se conservaron los archivos de imagen originales: no se editaron, recortaron ni sustituyeron por fotografías generadas.
+Las 52 tarjetas del catálogo ahora usan las 52 fotografías de producto disponibles, cada una asociada a un nombre que describe la imagen.
+Se corrigió el nombre de algunos productos cuando el nombre anterior no coincidía con lo que mostraba la fotografía (por ejemplo: tostadas, chicle, lácteos, formato de arroz y tipo de fideos).
+La imagen de piña se copió sin modificar a pina.jpg para evitar el nombre de archivo con caracteres codificados; el original también se conservó.
+
+El formulario sigue abriéndose desde el botón Atención al Cliente.

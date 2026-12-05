@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Enrique Minimarket</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Estilos.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div class="header-top">
+          <div class="logo">
+            <i class="fa-solid fa-cart-shopping logo-icon"></i>
+            <div class="logo-text">
+              <span class="brand-title">MÍ ENRIQUE</span>
+              <span class="brand-subtitle">MINIMARKET</span>
+            </div>
+          </div>
+
+          <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar entre 52 productos..."
+            aria-label="Buscar productos"
+          />
+          <button class="search-btn" id="searchBtn" aria-label="Buscar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div class="user-actions">
+          <a href="#" data-modal-target="modalLogin">
+            <i class="fa-regular fa-user"></i> Login/Sign Up
+          </a>
+          <a href="#" data-modal-target="modalCart" class="cart-link">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <a href="#" data-modal-target="modalUbicacion">
+            <i class="fa-solid fa-location-dot"></i> Ubicación
+          </a>
+          <a href="#" data-modal-target="modalGaleria">
+            <i class="fa-regular fa-image"></i> Galería
+          </a>
+          <a href="#" data-modal-target="modalMenu">
+            <i class="fa-solid fa-bars"></i> Menú
+          </a>
+        </div>
+
+        <a
+          class="whatsapp-btn"
+          href="#"
+          data-modal-target="modalFormulario"
+          aria-label="Abrir el formulario de atención al cliente"
+        >
+          <i class="fa-solid fa-headset" aria-hidden="true"></i>
+          <div class="whatsapp-info">
+            <span class="wa-title">Atención al Cliente:</span>
+            <span class="wa-num">919 453 235</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <nav class="categories-nav" id="categoriesNav" aria-label="Categorías de productos">
+      <ul>
+        <li><a href="#" data-category="todo" class="active-category">Todo (52)</a></li>
+        <li><a href="#" data-category="verduras">Verduras (10)</a></li>
+        <li><a href="#" data-category="frutas">Frutas (9)</a></li>
+        <li><a href="#" data-category="snacks">Snacks (9)</a></li>
+        <li><a href="#" data-category="carnes">Carnes (8)</a></li>
+        <li><a href="#" data-category="bebidas">Bebidas (9)</a></li>
+        <li><a href="#" data-category="abarrotes">Abarrotes (8)</a></li>
+        <li><a href="#" data-category="ofertas">Ofertas</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-grid" id="mainGrid">
+      <section class="banner-section" id="bannerSection">
+        <div class="banner-container">
+          <div class="banner-text">
+            <span class="category-pill" id="bannerBadge">CATÁLOGO GENERAL</span>
+            <h1 id="bannerTitle">¡BIENVENIDO A MI ENRIQUE MINIMARKET!</h1>
+            <p id="bannerDescription">
+              Tu minimarket de confianza, donde encuentras más de 50 productos para tu día a día. Frescura, Variedad, Calidad, Buenos precios.
+            </p>
+            <div class="banner-buttons">
+              <a href="#catalogoProductos" class="btn btn-primary">Compra Ahora &rarr;</a>
+              <a href="#" class="btn btn-secondary" id="btnExploreOfertas">
+                Explore ofertas <i class="fa-regular fa-lightbulb"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside class="banner-image">
+  <img src="Imagenes/tienda.jpg" alt="Tu tienda de preferencia"
+    class="imagen-principal"
+  />
+</aside>
+
+
+
+      <section class="products-section" id="catalogoProductos">
+        <div class="section-title">
+          <div>
+            <h2 id="catalogTitle">Todos los Productos &rarr;</h2>
+            <span class="filter-status" id="filterStatus">Mostrando 52 productos</span>
+          </div>
+          <div class="catalog-controls">
+            <div class="view-mode-group" role="group" aria-label="Modo de visualización">
+              <button type="button" class="view-mode-btn is-active" id="viewGridBtn" data-view="grid">
+                <i class="fa-solid fa-border-all"></i> Cuadrícula
+              </button>
+              <button type="button" class="view-mode-btn" id="viewListBtn" data-view="list">
+                <i class="fa-solid fa-list"></i> Lista
+              </button>
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+              <option value="default">Orden: Predeterminado</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="name-asc">Nombre: A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <div class="product-card" data-category="verduras ofertas" data-main-category="verduras" data-name="Lechuga" data-price="2.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/lechuga.jpg" alt="Lechuga" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Lechuga</h3>
+            <p class="price">S/ 2.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras ofertas" data-main-category="verduras" data-name="Tomate" data-price="7.00">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/tomate.jpg" alt="Tomate" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Tomate</h3>
+            <p class="price">S/ 7.00 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Cebolla Roja" data-price="3.20">
+            
+            <div class="product-img">
+              <img src="Imagenes/cebolla.jpg" alt="Cebolla Roja" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Cebolla Roja</h3>
+            <p class="price">S/ 3.20 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Ajo Pelado" data-price="2.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/ajo.jpg" alt="Ajo Pelado" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Ajo Pelado</h3>
+            <p class="price">S/ 2.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras ofertas" data-main-category="verduras" data-name="Zanahoria" data-price="2.80">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/zanahoria.jpg" alt="Zanahoria" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Zanahoria</h3>
+            <p class="price">S/ 2.80 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Brócoli" data-price="3.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/brocoli.webp" alt="Brócoli" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Brócoli</h3>
+            <p class="price">S/ 3.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras ofertas" data-main-category="verduras" data-name="Papa Blanca" data-price="2.40">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/papa.jpg" alt="Papa Blanca" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Papa Blanca</h3>
+            <p class="price">S/ 2.40 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Pimentón Rojo" data-price="2.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/pimiento-morron.webp" alt="Pimentón Rojo" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Pimentón Rojo</h3>
+            <p class="price">S/ 2.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Pepinillo" data-price="2.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/pepinillo.jpg" alt="Pepinillo" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Pepinillo</h3>
+            <p class="price">S/ 2.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="verduras" data-main-category="verduras" data-name="Repollo Verde" data-price="2.80">
+            
+            <div class="product-img">
+              <img src="Imagenes/repollo.jpg" alt="Repollo Verde" />
+            </div>
+            <span class="product-cat-label">Verduras</span>
+            <h3>Repollo Verde</h3>
+            <p class="price">S/ 2.80</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas" data-main-category="frutas" data-name="Col Morada" data-price="3.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/colmorado.jpg" alt="Col Morada" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Col Morada</h3>
+            <p class="price">S/ 3.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas" data-main-category="frutas" data-name="Rabanito Fresco" data-price="1.80">
+            
+            <div class="product-img">
+              <img src="Imagenes/Rabanito-x-atado-1-304561337.webp" alt="Rabanito Fresco" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Rabanito Fresco</h3>
+            <p class="price">S/ 1.80 x atado</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas ofertas" data-main-category="frutas" data-name="Plátano de Seda" data-price="3.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/platano.jpg" alt="Plátano de Seda" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Plátano de Seda</h3>
+            <p class="price">S/ 3.20 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas ofertas" data-main-category="frutas" data-name="Manzana Delicia" data-price="5.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/pomme-pink-lady-large.jpg" alt="Manzana Delicia" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Manzana Delicia</h3>
+            <p class="price">S/ 5.50 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas" data-main-category="frutas" data-name="Naranja de Jugo" data-price="3.80">
+            
+            <div class="product-img">
+              <img src="Imagenes/naranja_dest.jpg" alt="Naranja de Jugo" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Naranja de Jugo</h3>
+            <p class="price">S/ 3.80 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas ofertas" data-main-category="frutas" data-name="Papaya Sureña" data-price="4.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/papaya.jpg" alt="Papaya Sureña" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Papaya Sureña</h3>
+            <p class="price">S/ 4.20 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas" data-main-category="frutas" data-name="Mandarina" data-price="4.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/mandarina.jpg" alt="Mandarina" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Mandarina</h3>
+            <p class="price">S/ 4.00 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas" data-main-category="frutas" data-name="Piña Golden" data-price="4.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/pina.jpg" alt="Piña Golden" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Piña Golden</h3>
+            <p class="price">S/ 4.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="frutas ofertas" data-main-category="frutas" data-name="Fresa Fresca" data-price="6.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/fresa.jpg" alt="Fresa Fresca" />
+            </div>
+            <span class="product-cat-label">Frutas</span>
+            <h3>Fresa Fresca</h3>
+            <p class="price">S/ 6.50 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks ofertas" data-main-category="snacks" data-name="Papas Lays Clásicas 17g x12" data-price="6.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/M0000000189.webp" alt="Papas Lays Clásicas 17g x12" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Papas Lays Clásicas 17g x12</h3>
+            <p class="price">S/ 6.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks" data-main-category="snacks" data-name="Tostadas Clásicas" data-price="5.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/tyostqadas.jpg" alt="Tostadas Clásicas" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Tostadas Clásicas</h3>
+            <p class="price">S/ 5.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks ofertas" data-main-category="snacks" data-name="Galletas Soda San Jorge 6+1 Pack" data-price="4.80">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/galletasoda.webp" alt="Galletas Soda San Jorge 6+1 Pack" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Galletas Soda San Jorge 6+1 Pack</h3>
+            <p class="price">S/ 4.80</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks" data-main-category="snacks" data-name="Galletas María Mabel" data-price="3.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/galletamaria.jpg" alt="Galletas María Mabel" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Galletas María Mabel</h3>
+            <p class="price">S/ 3.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks" data-main-category="snacks" data-name="Chicle Trident Mentha Herbal x18" data-price="3.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/chicle.webp" alt="Chicle Trident Mentha Herbal x18" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Chicle Trident Mentha Herbal x18</h3>
+            <p class="price">S/ 3.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks ofertas" data-main-category="snacks" data-name="Cancha Serrana" data-price="4.00">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/cancha.jpg" alt="Cancha Serrana" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Cancha Serrana</h3>
+            <p class="price">S/ 4.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks" data-main-category="snacks" data-name="Cobertura de Chocolate Winter's" data-price="7.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/chocolate.webp" alt="Cobertura de Chocolate Winter's" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Cobertura de Chocolate Winter's</h3>
+            <p class="price">S/ 7.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks" data-main-category="snacks" data-name="Chizitos de Queso" data-price="4.20">
+            
+            <div class="product-img">
+              <img src="Imagenes/chisitos.jpg" alt="Chizitos de Queso" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Chizitos de Queso</h3>
+            <p class="price">S/ 4.20</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="snacks ofertas" data-main-category="snacks" data-name="Mix de Frutos Secos Trail Mix" data-price="9.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/frutossecos.jpg" alt="Mix de Frutos Secos Trail Mix" />
+            </div>
+            <span class="product-cat-label">Snacks</span>
+            <h3>Mix de Frutos Secos Trail Mix</h3>
+            <p class="price">S/ 9.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes ofertas" data-main-category="carnes" data-name="Pollo Entero Fresco" data-price="10.80">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/pollo entero.jpg" alt="Pollo Entero Fresco" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Pollo Entero Fresco</h3>
+            <p class="price">S/ 10.80 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes" data-main-category="carnes" data-name="Pechuga de Pollo Filete" data-price="15.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/pecho pollo.jpg" alt="Pechuga de Pollo Filete" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Pechuga de Pollo Filete</h3>
+            <p class="price">S/ 15.50 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes ofertas" data-main-category="carnes" data-name="Pierna de Pollo con Encuentro" data-price="11.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/piernapollo.jpg" alt="Pierna de Pollo con Encuentro" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Pierna de Pollo con Encuentro</h3>
+            <p class="price">S/ 11.20 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes" data-main-category="carnes" data-name="Carne de Res Molida" data-price="19.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/carne.webp" alt="Carne de Res Molida" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Carne de Res Molida</h3>
+            <p class="price">S/ 19.00 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes" data-main-category="carnes" data-name="Bistec de Res" data-price="22.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/bistec.jpg" alt="Bistec de Res" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Bistec de Res</h3>
+            <p class="price">S/ 22.00 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes ofertas" data-main-category="carnes" data-name="Chuleta de Cerdo" data-price="16.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/chuletas.jpg" alt="Chuleta de Cerdo" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Chuleta de Cerdo</h3>
+            <p class="price">S/ 16.50 x kg</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes" data-main-category="carnes" data-name="Hot Dog Frankfurter x10" data-price="8.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/hotdog.jpg" alt="Hot Dog Frankfurter x10" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Hot Dog Frankfurter x10</h3>
+            <p class="price">S/ 8.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="carnes ofertas" data-main-category="carnes" data-name="Huevos Pardos Bandeja x30" data-price="14.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/huevos.jpg" alt="Huevos Pardos Bandeja x30" />
+            </div>
+            <span class="product-cat-label">Carnes</span>
+            <h3>Huevos Pardos Bandeja x30</h3>
+            <p class="price">S/ 14.50 x bandeja</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Agua Mineral Sin Gas 2.5L" data-price="3.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/agua.jpg" alt="Agua Mineral Sin Gas 2.5L" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Agua Mineral Sin Gas 2.5L</h3>
+            <p class="price">S/ 3.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas ofertas" data-main-category="bebidas" data-name="Gaseosa Cola 1.5L" data-price="6.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/cocacola.jpg" alt="Gaseosa Cola 1.5L" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Gaseosa Cola 1.5L</h3>
+            <p class="price">S/ 6.20</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Gaseosa Fanta Naranja 500ml" data-price="6.00">
+            
+            <div class="product-img">
+              <img src="Imagenes/fanta.jpg" alt="Gaseosa Fanta Naranja 500ml" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Gaseosa Fanta Naranja 500ml</h3>
+            <p class="price">S/ 6.00</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas ofertas" data-main-category="bebidas" data-name="Jugo de Durazno 300ml" data-price="5.40">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/jugoDurazno.jpg" alt="Jugo de Durazno 300ml" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Jugo de Durazno 300ml</h3>
+            <p class="price">S/ 5.40</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Néctar Jumex de Mango" data-price="4.90">
+            
+            <div class="product-img">
+              <img src="Imagenes/jugoMango.jpg" alt="Néctar Jumex de Mango" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Néctar Jumex de Mango</h3>
+            <p class="price">S/ 4.90</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas ofertas" data-main-category="bebidas" data-name="Leche Gloria Reconstituida en Lata" data-price="4.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/lechergloria.jpg" alt="Leche Gloria Reconstituida en Lata" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Leche Gloria Reconstituida en Lata</h3>
+            <p class="price">S/ 4.20</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Leche Gloria Entera en Caja 946ml" data-price="4.40">
+            
+            <div class="product-img">
+              <img src="Imagenes/lecheTarro.jpg" alt="Leche Gloria Entera en Caja 946ml" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Leche Gloria Entera en Caja 946ml</h3>
+            <p class="price">S/ 4.40</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Yogurt Griego" data-price="6.80">
+            
+            <div class="product-img">
+              <img src="Imagenes/yogur.jpg" alt="Yogurt Griego" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Yogurt Griego</h3>
+            <p class="price">S/ 6.80</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="bebidas" data-main-category="bebidas" data-name="Café Instantáneo Clásico" data-price="8.90">
+            
+            <div class="product-img">
+              <img src="Imagenes/cafe.jpg" alt="Café Instantáneo Clásico" />
+            </div>
+            <span class="product-cat-label">Bebidas</span>
+            <h3>Café Instantáneo Clásico</h3>
+            <p class="price">S/ 8.90</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes ofertas" data-main-category="abarrotes" data-name="Arroz Superior 750g" data-price="21.50">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/arroz.jpg" alt="Arroz Superior 750g" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Arroz Superior 750g</h3>
+            <p class="price">S/ 21.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes" data-main-category="abarrotes" data-name="Azúcar Rubia Bolsa 1kg" data-price="4.10">
+            
+            <div class="product-img">
+              <img src="Imagenes/azucar.jpg" alt="Azúcar Rubia Bolsa 1kg" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Azúcar Rubia Bolsa 1kg</h3>
+            <p class="price">S/ 4.10</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes ofertas" data-main-category="abarrotes" data-name="Aceite Vegetal 1L" data-price="7.80">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/aceite.jpg" alt="Aceite Vegetal 1L" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Aceite Vegetal 1L</h3>
+            <p class="price">S/ 7.80</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes" data-main-category="abarrotes" data-name="Fideos Canuto Rayado 250g" data-price="3.10">
+            
+            <div class="product-img">
+              <img src="Imagenes/fideos.jpg" alt="Fideos Canuto Rayado 250g" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Fideos Canuto Rayado 250g</h3>
+            <p class="price">S/ 3.10</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes" data-main-category="abarrotes" data-name="Lenteja Seleccionada 500g" data-price="4.50">
+            
+            <div class="product-img">
+              <img src="Imagenes/leNTeJa.jpg" alt="Lenteja Seleccionada 500g" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Lenteja Seleccionada 500g</h3>
+            <p class="price">S/ 4.50</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes" data-main-category="abarrotes" data-name="Sal Yodada 1kg" data-price="1.60">
+            
+            <div class="product-img">
+              <img src="Imagenes/sAl.jpg" alt="Sal Yodada 1kg" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Sal Yodada 1kg</h3>
+            <p class="price">S/ 1.60</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+          <div class="product-card" data-category="abarrotes ofertas" data-main-category="abarrotes" data-name="Atún en Trozos 170g" data-price="5.20">
+            <span class="offer-tag">OFERTA</span>
+            <div class="product-img">
+              <img src="Imagenes/atun.jpg" alt="Atún en Trozos 170g" />
+            </div>
+            <span class="product-cat-label">Abarrotes</span>
+            <h3>Atún en Trozos 170g</h3>
+            <p class="price">S/ 5.20</p>
+            <button class="add-cart-btn">Add &rarr;</button>
+          </div>
+        </div>
+        <p class="empty-search-msg" id="emptySearchMsg" hidden>
+          No se encontraron productos que coincidan con tu búsqueda.
+        </p>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+      <div class="modal-box" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="titleLogin" hidden>
+        <div class="modal-header">
+          <h3 id="titleLogin"><i class="fa-regular fa-user"></i> Acceso de Clientes</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" class="modal-form">
+            <label for="userEmail">Correo electrónico</label>
+            <input type="email" id="userEmail" placeholder="cliente@mienrique.pe" required />
+            <label for="userPass">Contraseña</label>
+            <input type="password" id="userPass" placeholder="••••••••" required />
+            <button type="submit" class="btn btn-primary full-width">Iniciar Sesión</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-box" id="modalCart" role="dialog" aria-modal="true" aria-labelledby="titleCart" hidden>
+        <div class="modal-header">
+          <h3 id="titleCart"><i class="fa-solid fa-cart-shopping"></i> Tu Carrito de Compras</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+        </div>
+        <div class="modal-body">
+          <ul class="cart-list" id="cartList">
+            <li class="cart-empty">Tu carrito está vacío. Agrega productos del catálogo.</li>
+          </ul>
+          <div class="cart-summary">
+            <span>Total estimado:</span>
+            <strong id="cartTotal">S/ 0.00</strong>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="clearCartBtn">Vaciar</button>
+            <button type="button" class="btn btn-primary" id="checkoutWaBtn">
+              <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-box" id="modalUbicacion" role="dialog" aria-modal="true" aria-labelledby="titleUbicacion" hidden>
+        <div class="modal-header">
+          <h3 id="titleUbicacion"><i class="fa-solid fa-location-dot"></i> Nuestra Ubicación</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Dirección:</strong> Avenida Tacna 420, Ferreñafe, Lambayeque.</p>
+          <p><strong>Horario:</strong> Lunes a domingo de 6:00 am a 10:00 pm.</p>
+          <div class="location-card">
+            <i class="fa-solid fa-store"></i>
+            <p>Contamos con recojo en tienda y delivery local en todo Ferreñafe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-box" id="modalGaleria" role="dialog" aria-modal="true" aria-labelledby="titleGaleria" hidden>
+        <div class="modal-header">
+          <h3 id="titleGaleria"><i class="fa-regular fa-image"></i> Galería de Productos Frescos</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="gallery-grid">
+            <img src="Imagenes/tomate.jpg" alt="Tomates frescos" />
+            <img src="Imagenes/lechuga.jpg" alt="Lechugas hidropónicas" />
+            <img src="Imagenes/zanahoria.jpg" alt="Zanahorias seleccionadas" />
+            <img src="Imagenes/brocoli.webp" alt="Brócoli fresco" />
+            <img src="Imagenes/pimiento-morron.webp" alt="Pimentón rojo" />
+            <img src="Imagenes/papa.jpg" alt="Papa seleccionada" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-box" id="modalMenu" role="dialog" aria-modal="true" aria-labelledby="titleMenu" hidden>
+        <div class="modal-header">
+          <h3 id="titleMenu"><i class="fa-solid fa-bars"></i> Accesos Rápidos</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+        </div>
+        <div class="modal-body">
+          <ul class="quick-menu-list">
+            <li><a href="#catalogoProductos" data-close-modal>Ver catálogo completo</a></li>
+            <li><a href="https://wa.me/51919453235" target="_blank" rel="noopener noreferrer">Consultar stock por WhatsApp</a></li>
+            <li><a href="#" data-switch-modal="modalUbicacion">Ver dirección y horarios</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-box form-modal" id="modalFormulario" role="dialog" aria-modal="true" aria-labelledby="titleFormulario" hidden>
+        <div class="modal-header">
+          <h3 id="titleFormulario"><i class="fa-solid fa-file-lines"></i> Formulario de atención al cliente</h3>
+          <button class="modal-close" data-close-modal aria-label="Cerrar formulario">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-intro">
+            <p>Completa tus datos y cuéntanos cómo podemos ayudarte.</p>
+            <span>* Campos obligatorios</span>
+          </div>
+          <form id="contactForm" class="contact-form">
+            <div class="contact-field">
+              <label for="contactName">Nombre completo *</label>
+              <input type="text" id="contactName" name="contactName" minlength="2" maxlength="70" autocomplete="name" placeholder="Escribe tu nombre y apellido" required />
+            </div>
+            <div class="contact-field">
+              <label for="contactPhone">Celular / WhatsApp *</label>
+              <input type="tel" id="contactPhone" name="contactPhone" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" autocomplete="tel" placeholder="Ej. 987654321" title="Ingresa un número de celular de 9 dígitos" required />
+            </div>
+            <div class="contact-field">
+              <label for="contactEmail">Correo electrónico (opcional)</label>
+              <input type="email" id="contactEmail" name="contactEmail" maxlength="100" autocomplete="email" placeholder="ejemplo@correo.com" />
+            </div>
+            <div class="contact-field">
+              <label for="contactReason">Motivo de contacto *</label>
+              <select id="contactReason" name="contactReason" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="Consulta sobre un producto">Consulta sobre un producto</option>
+                <option value="Disponibilidad o stock">Disponibilidad o stock</option>
+                <option value="Precios y ofertas">Precios y ofertas</option>
+                <option value="Pedido o compra">Pedido o compra</option>
+                <option value="Sugerencia o reclamo">Sugerencia o reclamo</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="contact-field">
+              <label for="contactProduct">Producto relacionado (opcional)</label>
+              <input type="text" id="contactProduct" name="contactProduct" maxlength="100" placeholder="¿Sobre qué producto deseas consultar?" />
+            </div>
+            <div class="contact-field">
+              <label for="contactMessage">Mensaje *</label>
+              <textarea id="contactMessage" name="contactMessage" rows="4" maxlength="600" placeholder="Escribe aquí tu consulta o mensaje..." required></textarea>
+            </div>
+            <p class="form-privacy-note">Al pulsar «Enviar formulario», se abrirá WhatsApp con los datos ingresados. Revisa el mensaje y confirma el envío.</p>
+            <button type="submit" class="btn btn-primary full-width form-submit-btn">
+              <i class="fa-brands fa-whatsapp"></i> Enviar formulario por WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="scroll-top-btn"
+      id="scrollTopBtn"
+      aria-label="Volver arriba"
+      title="Volver arriba"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="toast-notification" id="toastNotification" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-info">
+          <h3>Mi Enrique Minimarket</h3>
+          <p>Todo lo que necesitas para tu día a día.</p>
+        </div>
+
+        <div class="footer-contacto">
+          <h4>Contáctanos</h4>
+          <p>Teléfono: 919 453 235</p>
+          <p>Avenida Tacna 420, Ferreñafe.</p>
+        </div>
+
+        <div class="footer-horario">
+          <h4>Horario de atención</h4>
+          <p>Lunes a domingo: 6:00 am - 10:00 pm</p>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        <p>&copy; 2026 Mi Enrique Minimarket. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
